@@ -1,0 +1,15 @@
+<div class="container my-5">
+  <div class="text-center">
+    <h1 class="display-1 fw-bold text-danger">Error</h1>
+    <h2 class="mb-4">{{message}}</h2>
+    {{#if stack}}
+      <div class="alert alert-danger text-start mt-4">
+        <h5>Stack Trace:</h5>
+        <pre class="mb-0">{{stack}}</pre>
+      </div>
+    {{/if}}
+    <a href="/" class="btn btn-primary btn-lg mt-4">
+      <i class="fas fa-home"></i> Go Home
+    </a>
+  </div>
+</div>

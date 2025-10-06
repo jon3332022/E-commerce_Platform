@@ -1,0 +1,73 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="/">
+      <i class="fas fa-shopping-bag me-2"></i>E-Shop
+    </a>
+    
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="/products">Products</a>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" id="categoriesDropdown" role="button" data-bs-toggle="dropdown">
+            Categories
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="/products?category=Electronics">Electronics</a></li>
+            <li><a class="dropdown-item" href="/products?category=Clothing">Clothing</a></li>
+            <li><a class="dropdown-item" href="/products?category=Books">Books</a></li>
+            <li><a class="dropdown-item" href="/products?category=Home & Garden">Home & Garden</a></li>
+            <li><a class="dropdown-item" href="/products?category=Sports">Sports</a></li>
+            <li><a class="dropdown-item" href="/products?category=Beauty">Beauty</a></li>
+          </ul>
+        </li>
+      </ul>
+      
+      <form class="d-flex me-3" action="/products" method="GET">
+        <input class="form-control me-2" type="search" name="search" placeholder="Search products..." style="width: 300px;">
+        <button class="btn btn-outline-primary" type="submit">
+          <i class="fas fa-search"></i>
+        </button>
+      </form>
+      
+      <ul class="navbar-nav">
+        {{#if isAuthenticated}}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+              <i class="fas fa-user"></i> My Account
+            </a>
+            <ul class="dropdown-menu dropdown-menu-end">
+              <li><a class="dropdown-item" href="/user/dashboard">Dashboard</a></li>
+              <li><a class="dropdown-item" href="/user/profile">Profile</a></li>
+              <li><a class="dropdown-item" href="/user/orders">My Orders</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="/auth/logout">Logout</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link position-relative" href="/cart">
+              <i class="fas fa-shopping-cart fa-lg"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">
+                0
+              </span>
+            </a>
+          </li>
+        {{else}}
+          <li class="nav-item">
+            <a class="nav-link" href="/auth/login">
+              <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+          </li>
+        {{/if}}
+      </ul>
+    </div>
+  </div>
+</nav>

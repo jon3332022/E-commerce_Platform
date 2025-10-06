@@ -1,0 +1,35 @@
+<div class="col-md-4 col-lg-3 mb-4">
+  <div class="card h-100 product-card">
+    <div class="position-relative">
+      <img src="{{image}}" class="card-img-top product-image" alt="{{name}}">
+      {{#if featured}}
+        <span class="badge bg-warning position-absolute top-0 end-0 m-2">Featured</span>
+      {{/if}}
+      {{#unless inStock}}
+        <span class="badge bg-danger position-absolute top-0 start-0 m-2">Out of Stock</span>
+      {{/unless}}
+    </div>
+    <div class="card-body d-flex flex-column">
+      <h6 class="card-title">{{name}}</h6>
+      <p class="card-text text-muted small flex-grow-1">
+        {{#if description}}
+          {{substring description 0 80}}...
+        {{/if}}
+      </p>
+      <div class="d-flex justify-content-between align-items-center mb-2">
+        <span class="h5 mb-0 text-primary">${{price}}</span>
+        {{#if rating}}
+          <div class="text-warning">
+            {{#times rating}}
+              <i class="fas fa-star"></i>
+            {{/times}}
+            {{#times (minus 5 rating)}}
+              <i class="far fa-star"></i>
+            {{/times}}
+          </div>
+        {{/if}}
+      </div>
+      <a href="/products/{{_id}}" class="btn btn-primary btn-sm w-100">View Details</a>
+    </div>
+  </div>
+</div>

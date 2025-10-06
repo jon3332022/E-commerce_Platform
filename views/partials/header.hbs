@@ -1,0 +1,25 @@
+<header class="bg-dark text-white py-2">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <small>
+          <i class="fas fa-phone me-2"></i>+1 (555) 123-4567
+          <i class="fas fa-envelope ms-3 me-2"></i>support@eshop.com
+        </small>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <small>
+          {{#if isAuthenticated}}
+            Welcome, {{user.firstName}}!
+            {{#if isAdmin}}
+              <a href="/admin/dashboard" class="text-white ms-3"><i class="fas fa-cog"></i> Admin</a>
+            {{/if}}
+          {{else}}
+            <a href="/auth/login" class="text-white">Login</a> | 
+            <a href="/auth/register" class="text-white">Register</a>
+          {{/if}}
+        </small>
+      </div>
+    </div>
+  </div>
+</header>

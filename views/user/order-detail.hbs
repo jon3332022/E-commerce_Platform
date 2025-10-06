@@ -1,0 +1,117 @@
+<div class="container my-5">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="/user/dashboard">Dashboard</a></li>
+      <li class="breadcrumb-item"><a href="/user/orders">My Orders</a></li>
+      <li class="breadcrumb-item active">Order Details</li>
+    </ol>
+  </nav>
+
+  <div class="row">
+    <div class="col-lg-8 mx-auto">
+      <div class="card mb-4">
+        <div class="card-header bg-primary text-white">
+          <div class="d-flex justify-content-between align-items-center">
+            <h5 class="mb-0">Order #{{substring order._id 0 12}}</h5>
+            <span class="badge bg-light text-dark">{{order.status}}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="row mb-4">
+            <div class="col-md-6">
+              <h6 class="fw-bold">Order Information</h6>
+              <p class="mb-1"><strong>Order Date:</strong> {{formatDate order.createdAt}}</p>
+              <p class="mb-1"><strong>Payment Status:</strong> 
+                {{#if order.isPaid}}
+                  <span class="badge bg-success">Paid</span>
+                {{else}}
+                  <span class="badge bg-warning">Pending</span>
+                {{/if}}
+              </p>
+              <p class="mb-1"><strong>Delivery Status:</strong> 
+                {{#if order.isDelivered}}
+                  <span class="badge bg-success">Delivered</span>
+                {{else}}
+                  <span class="badge bg-info">{{order.status}}</span>
+                {{/if}}
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h6 class="fw-bold">Shipping Address</h6>
+              <p class="mb-0">
+                {{order.shippingAddress.street}}<br>
+                {{order.shippingAddress.city}}, {{order.shippingAddress.state}} {{order.shippingAddress.zipCode}}<br>
+                {{order.shippingAddress.country}}
+              </p>
+            </div>
+          </div>
+
+          <h6 class="fw-bold mb-3">Order Items</h6>
+          <div class="table-responsive">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Quantity</th>
+                  <th class="text-end">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{#each order.orderItems}}
+                  <tr>
+                    <td>
+                      <div class="d-flex align-items-center">
+                        <img src="{{image}}" alt="{{name}}" class="me-2" style="width: 60px; height: 60px; object-fit: cover;">
+                        <div>
+                          {{name}}
+                          {{#if product}}
+                            <br><a href="/products/{{product._id}}" class="small">View Product</a>
+                          {{/if}}
+                        </div>
+                      </div>
+                    </td>
+                    <td>${{price}}</td>
+                    <td>{{quantity}}</td>
+                    <td class="text-end">${{multiply price quantity}}</td>
+                  </tr>
+                {{/each}}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 ms-auto">
+              <div class="d-flex justify-content-between mb-2">
+                <span>Subtotal:</span>
+                <span>${{order.itemsPrice}}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-2">
+                <span>Tax:</span>
+                <span>${{order.taxPrice}}</span>
+              </div>
+              <div class="d-flex justify-content-between mb-3">
+                <span>Shipping:</span>
+                <span>${{order.shippingPrice}}</span>
+              </div>
+              <hr>
+              <div class="d-flex justify-content-between">
+                <strong>Total:</strong>
+                <strong class="text-primary h5">${{order.totalPrice}}</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center">
+        <a href="/user/orders" class="btn btn-outline-primary">
+          <i class="fas fa-arrow-left"></i> Back to Orders
+        </a>
+        <a href="/products" class="btn btn-primary">
+          <i class="fas fa-shopping-bag"></i> Continue Shopping
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

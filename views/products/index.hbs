@@ -1,0 +1,89 @@
+<div class="container my-5">
+  <div class="row">
+    <!-- Filters Sidebar -->
+    <div class="col-lg-3 mb-4">
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0"><i class="fas fa-filter"></i> Filters</h5>
+        </div>
+        <div class="card-body">
+          <h6 class="fw-bold mb-3">Categories</h6>
+          <div class="list-group mb-4">
+            <a href="/products" class="list-group-item list-group-item-action {{#ifEquals currentCategory 'all'}}active{{/ifEquals}}">
+              All Products
+            </a>
+            {{#each categories}}
+              <a href="/products?category={{this}}" class="list-group-item list-group-item-action {{#ifEquals ../currentCategory this}}active{{/ifEquals}}">
+                {{this}}
+              </a>
+            {{/each}}
+          </div>
+          
+          <h6 class="fw-bold mb-3">Sort By</h6>
+          <select class="form-select" id="sortSelect" onchange="window.location.href='/products?category={{currentCategory}}&sort=' + this.value">
+            <option value="-createdAt">Newest First</option>
+            <option value="price">Price: Low to High</option>
+            <option value="-price">Price: High to Low</option>
+            <option value="-rating">Top Rated</option>
+            <option value="name">Name: A-Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="col-lg-9">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold mb-0">
+          {{#if currentCategory}}
+            {{#unless (ifEquals currentCategory 'all')}}
+              {{currentCategory}}
+            {{else}}
+              All Products
+            {{/unless}}
+          {{else}}
+            All Products
+          {{/if}}
+        </h2>
+        <span class="text-muted">{{products.length}} products found</span>
+      </div>
+
+      {{#if products.length}}
+        <div class="row">
+          {{#each products}}
+            {{> product-card}}
+          {{/each}}
+        </div>
+
+        <!-- Pagination -->
+        {{#if (gt totalPages 1)}}
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+              {{#if (gt currentPage 1)}}
+                <li class="page-item">
+                  <a class="page-link" href="/products?page={{minus currentPage 1}}&category={{currentCategory}}">Previous</a>
+                </li>
+              {{/if}}
+
+              {{#times totalPages}}
+                <li class="page-item {{#ifEquals (plus @index 1) ../currentPage}}active{{/ifEquals}}">
+                  <a class="page-link" href="/products?page={{plus @index 1}}&category={{../currentCategory}}">{{plus @index 1}}</a>
+                </li>
+              {{/times}}
+
+              {{#if (lt currentPage totalPages)}}
+                <li class="page-item">
+                  <a class="page-link" href="/products?page={{plus currentPage 1}}&category={{currentCategory}}">Next</a>
+                </li>
+              {{/if}}
+            </ul>
+          </nav>
+        {{/if}}
+      {{else}}
+        <div class="alert alert-info">
+          <i class="fas fa-info-circle"></i> No products found. Try adjusting your filters.
+        </div>
+      {{/if}}
+    </div>
+  </div>
+</div>

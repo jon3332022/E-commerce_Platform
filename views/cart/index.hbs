@@ -1,0 +1,110 @@
+<div class="container my-5">
+  <h1 class="fw-bold mb-4"><i class="fas fa-shopping-cart"></i> Shopping Cart</h1>
+
+  {{#if cartItems.length}}
+    <div class="row">
+      <div class="col-lg-8">
+        <div class="card">
+          <div class="card-body">
+            {{#each cartItems}}
+              <div class="row cart-item mb-3 pb-3 border-bottom">
+                <div class="col-md-2">
+                  <img src="{{product.image}}" alt="{{product.name}}" class="img-fluid rounded">
+                </div>
+                <div class="col-md-4">
+                  <h6 class="mb-1">
+                    <a href="/products/{{product._id}}" class="text-decoration-none">{{product.name}}</a>
+                  </h6>
+                  <p class="text-muted small mb-0">{{product.category}}</p>
+                </div>
+                <div class="col-md-2 text-center">
+                  <p class="mb-0 fw-bold">${{product.price}}</p>
+                </div>
+                <div class="col-md-2">
+                  <div class="input-group input-group-sm">
+                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity('{{product._id}}', {{minus quantity 1}})">-</button>
+                    <input type="number" class="form-control text-center" value="{{quantity}}" min="1" max="{{product.stock}}" readonly>
+                    <button class="btn btn-outline-secondary" type="button" onclick="updateQuantity('{{product._id}}', {{plus quantity 1}})">+</button>
+                  </div>
+                </div>
+                <div class="col-md-2 text-end">
+                  <p class="mb-2 fw-bold">${{total}}</p>
+                  <form action="/cart/remove/{{product._id}}" method="POST" style="display: inline;">
+                    <button type="submit" class="btn btn-sm btn-danger">
+                      <i class="fas fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            {{/each}}
+
+            <div class="text-end mt-3">
+              <form action="/cart/clear" method="POST" style="display: inline;">
+                <button type="submit" class="btn btn-outline-danger">
+                  <i class="fas fa-trash-alt"></i> Clear Cart
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <div class="card">
+          <div class="card-header bg-primary text-white">
+            <h5 class="mb-0">Order Summary</h5>
+          </div>
+          <div class="card-body">
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal:</span>
+              <span>${{subtotal}}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Tax (8%):</span>
+              <span>${{tax}}</span>
+            </div>
+            <div class="d-flex justify-content-between mb-3">
+              <span>Shipping:</span>
+              <span>{{#if (gt subtotal 50)}}FREE{{else}}${{shipping}}{{/if}}</span>
+            </div>
+            <hr>
+            <div class="d-flex justify-content-between mb-3">
+              <strong>Total:</strong>
+              <strong class="text-primary h4">${{total}}</strong>
+            </div>
+            
+            <a href="/checkout" class="btn btn-primary w-100 mb-2">
+              <i class="fas fa-lock"></i> Proceed to Checkout
+            </a>
+            <a href="/products" class="btn btn-outline-primary w-100">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+
+            {{#if (lt subtotal 50)}}
+              <div class="alert alert-info mt-3 small mb-0">
+                <i class="fas fa-info-circle"></i> Add ${{minus 50 subtotal}} more for FREE shipping!
+              </div>
+            {{/if}}
+          </div>
+        </div>
+
+        <div class="card mt-3">
+          <div class="card-body text-center">
+            <i class="fas fa-shield-alt fa-2x text-success mb-2"></i>
+            <p class="mb-0 small">Secure Checkout</p>
+            <p class="text-muted small mb-0">Your payment information is protected</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  {{else}}
+    <div class="text-center py-5">
+      <i class="fas fa-shopping-cart fa-5x text-muted mb-4"></i>
+      <h3>Your cart is empty</h3>
+      <p class="text-muted mb-4">Start adding some products to your cart!</p>
+      <a href="/products" class="btn btn-primary btn-lg">
+        <i class="fas fa-shopping-bag"></i> Start Shopping
+      </a>
+    </div>
+  {{/if}}
+</div>

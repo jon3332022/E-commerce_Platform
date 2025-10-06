@@ -1,0 +1,133 @@
+<div class="container my-5">
+  <h1 class="fw-bold mb-4">
+    <i class="fas fa-{{#if product}}edit{{else}}plus{{/if}}"></i>
+    {{#if product}}Edit Product{{else}}Create New Product{{/if}}
+  </h1>
+
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <form action="{{#if product}}/admin/products/{{product._id}}{{else}}/admin/products{{/if}}" method="POST">
+            <div class="mb-3">
+              <label for="name" class="form-label">Product Name *</label>
+              <input type="text" class="form-control" id="name" name="name" value="{{product.name}}" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="description" class="form-label">Description *</label>
+              <textarea class="form-control" id="description" name="description" rows="4" required>{{product.description}}</textarea>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="price" class="form-label">Price ($) *</label>
+                <input type="number" class="form-control" id="price" name="price" step="0.01" min="0" value="{{product.price}}" required>
+              </div>
+              <div class="col-md-6">
+                <label for="stock" class="form-label">Stock Quantity *</label>
+                <input type="number" class="form-control" id="stock" name="stock" min="0" value="{{product.stock}}" required>
+              </div>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <label for="category" class="form-label">Category *</label>
+                <select class="form-select" id="category" name="category" required>
+                  <option value="">Select Category</option>
+                  <option value="Electronics" {{#ifEquals product.category 'Electronics'}}selected{{/ifEquals}}>Electronics</option>
+                  <option value="Clothing" {{#ifEquals product.category 'Clothing'}}selected{{/ifEquals}}>Clothing</option>
+                  <option value="Books" {{#ifEquals product.category 'Books'}}selected{{/ifEquals}}>Books</option>
+                  <option value="Home & Garden" {{#ifEquals product.category 'Home & Garden'}}selected{{/ifEquals}}>Home & Garden</option>
+                  <option value="Sports" {{#ifEquals product.category 'Sports'}}selected{{/ifEquals}}>Sports</option>
+                  <option value="Toys" {{#ifEquals product.category 'Toys'}}selected{{/ifEquals}}>Toys</option>
+                  <option value="Beauty" {{#ifEquals product.category 'Beauty'}}selected{{/ifEquals}}>Beauty</option>
+                  <option value="Food" {{#ifEquals product.category 'Food'}}selected{{/ifEquals}}>Food</option>
+                  <option value="Other" {{#ifEquals product.category 'Other'}}selected{{/ifEquals}}>Other</option>
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label for="brand" class="form-label">Brand</label>
+                <input type="text" class="form-control" id="brand" name="brand" value="{{product.brand}}">
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="image" class="form-label">Image URL</label>
+              <input type="url" class="form-control" id="image" name="image" value="{{product.image}}" placeholder="https://example.com/image.jpg">
+              <small class="text-muted">Leave blank to use default image</small>
+            </div>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <div class="form-check form-switch">
+                  <input class="form-check-input" type="checkbox" id="featured" name="featured" {{#if product.featured}}checked{{/if}}>
+                  <label class="form-check-label" for="featured">
+                    Featured Product
+                  </label>
+                </div>
+              </div>
+              {{#if product}}
+                <div class="col-md-6">
+                  <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" id="isActive" name="isActive" {{#if product.isActive}}checked{{/if}}>
+                    <label class="form-check-label" for="isActive">
+                      Active (Visible to customers)
+                    </label>
+                  </div>
+                </div>
+              {{/if}}
+            </div>
+
+            <hr class="my-4">
+
+            <div class="d-flex justify-content-between">
+              <a href="/admin/products" class="btn btn-outline-secondary">
+                <i class="fas fa-times"></i> Cancel
+              </a>
+              <button type="submit" class="btn btn-primary">
+                <i class="fas fa-save"></i> {{#if product}}Update Product{{else}}Create Product{{/if}}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="card">
+        <div class="card-header bg-light">
+          <h6 class="mb-0">Preview</h6>
+        </div>
+        <div class="card-body">
+          {{#if product}}
+            <img src="{{product.image}}" alt="Product preview" class="img-fluid mb-3 rounded">
+          {{else}}
+            <div class="bg-light text-center p-5 mb-3 rounded">
+              <i class="fas fa-image fa-3x text-muted"></i>
+              <p class="text-muted mt-2 mb-0">Image preview</p>
+            </div>
+          {{/if}}
+          <p class="text-muted small mb-0">
+            <i class="fas fa-info-circle"></i> Products appear on the storefront based on their active status and stock availability.
+          </p>
+        </div>
+      </div>
+
+      <div class="card mt-3">
+        <div class="card-header bg-light">
+          <h6 class="mb-0">Tips</h6>
+        </div>
+        <div class="card-body">
+          <ul class="small mb-0">
+            <li>Use high-quality images for better conversions</li>
+            <li>Write detailed, accurate descriptions</li>
+            <li>Set competitive prices</li>
+            <li>Mark popular items as "Featured"</li>
+            <li>Keep stock levels updated</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
